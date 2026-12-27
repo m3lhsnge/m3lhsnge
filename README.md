@@ -29,5 +29,5 @@
 </p>
 
 <p align="center">
-  <img src="assets/smaug.svg" width="100%" alt="Smaug flying long figure eights over dark mountains">
+  <img src="assets/smaug.svg" width="100%" alt="Smaug circling, diving corner to corner, breathing fire, walking, rearing up and leaping over the golden hoard of Erebor">
 </p>
