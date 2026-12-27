@@ -15,19 +15,6 @@
   <picture><source media="(prefers-color-scheme: light)" srcset="assets/tech-light.svg"><img src="assets/tech.svg" width="26%" alt="Techs I like to use: React, Astro, HTML, CSS, TypeScript, JavaScript, Python, Git, Java, Spring Boot, FastAPI, Node.js, PostgreSQL, Supabase, MSSQL, SQLAlchemy, Flutter, C++, Arduino, ESP8266"></picture><br clear="both">
 </p>
 
-## Projects
-
-<sub>Six projects I hand-picked from my repositories.</sub>
-
 <p align="center">
-  <a href="https://github.com/m3lhsnge/furniture-store-demo"><img src="assets/projects/furniture-store-demo.svg" width="32%" alt="Nordic Living: Furniture store demo"></a>
-  <a href="https://github.com/m3lhsnge/boya-satis-uygulamasi-demo"><img src="assets/projects/boya-satis-uygulamasi-demo.svg" width="32%" alt="Paint Recipe System: Recipe, cost and color tool"></a>
-  <a href="https://github.com/m3lhsnge/fishing_boat"><img src="assets/projects/fishing_boat.svg" width="32%" alt="Smart Bait Boat: Wi-Fi controlled RC boat"></a>
-  <a href="https://github.com/m3lhsnge/Exam-Platform-"><img src="assets/projects/Exam-Platform-.svg" width="32%" alt="AkaDeneme: AI-powered exam platform"></a>
-  <a href="https://github.com/m3lhsnge/SmartLibrarySystem"><img src="assets/projects/SmartLibrarySystem.svg" width="32%" alt="Smart Library: Library management system"></a>
-  <a href="https://github.com/m3lhsnge/CoffeeOrderingWebSite"><img src="assets/projects/CoffeeOrderingWebSite.svg" width="32%" alt="Coffee Ordering: Online coffee ordering"></a>
-</p>
-
-<p align="center">
-  <img src="assets/smaug.svg" width="100%" alt="Smaug circling, diving corner to corner, breathing fire, walking, rearing up and leaping over the golden hoard of Erebor">
+  <img src="assets/smaug.svg" width="100%" alt="Smaug circling, diving corner to corner, breathing fire, walking, rearing up and leaping in the dark halls of Erebor">
 </p>
