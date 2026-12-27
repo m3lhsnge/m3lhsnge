@@ -38,11 +38,13 @@ const svg = (w, h, label, body) => `<svg xmlns="http://www.w3.org/2000/svg" view
 mkdirSync("assets/projects", { recursive: true });
 mkdirSync("assets/links", { recursive: true });
 
-const CELL_W = 68, CELL_H = 38, PAD = (CELL_W - 22) / 2, TW = 4 * CELL_W - PAD - 15, TH = tech.length * CELL_H;
+// title and logos share one image that is exactly as tall as the stats cards next to it (26% vs 70% of the page width)
+const TW = 234, TH = 327, SIZE = 32, WIDE = 44, FIRST = 54;
+const colX = (c) => SIZE / 2 + (c * (TW - SIZE / 2 - WIDE / 2)) / 3, rowY = (r) => FIRST + (r * (TH - SIZE / 2 - FIRST)) / (tech.length - 1);
 // no background, so GitHub's light theme gets its own dark logos
-for (const [file, color] of [["tech", CREAM], ["tech-light", "#3b2418"]]) writeFileSync(`assets/${file}.svg`, svg(TW, TH, "Techs I like to use: " + tech.flat().map((x) => x[0]).join(", "), tech.map((row, r) => row.map(([, slug], c) => {
-  const size = slug === "sqlalchemy" ? 36 : 22, x = c * CELL_W - PAD, y = (r + 0.5) * CELL_H; // SQLAlchemy's logo is a wide wordmark
-  return (c ? `<path d="M${x} ${y - 11}v22" stroke="${EMBER}" stroke-opacity=".55" stroke-width="1.5"/>` : "") + icon(slug, x + (CELL_W - size) / 2, y - size / 2, size, color);
+for (const [file, color] of [["tech", CREAM], ["tech-light", "#3b2418"]]) writeFileSync(`assets/${file}.svg`, svg(TW, TH, "Techs I like to use: " + tech.flat().map((x) => x[0]).join(", "), `<text x="0" y="15" font-size="15" font-weight="700" fill="${color}">Techs I like to use</text>` + tech.map((row, r) => row.map(([, slug], c) => {
+  const size = slug === "sqlalchemy" ? WIDE : SIZE, x = colX(c), y = rowY(r); // SQLAlchemy's logo is a wide wordmark
+  return (c ? `<path d="M${((colX(c - 1) + x) / 2).toFixed(1)} ${(y - 16).toFixed(1)}v32" stroke="${EMBER}" stroke-opacity=".55" stroke-width="1.5"/>` : "") + icon(slug, +(x - size / 2).toFixed(2), +(y - size / 2).toFixed(2), size, color);
 }).join("")).join("")));
 
 const W = 274, H = 92;
