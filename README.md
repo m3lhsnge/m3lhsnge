@@ -10,17 +10,16 @@
 </p>
 
 <p>
-  <img align="right" src="https://streak-stats.demolab.com?user=m3lhsnge&background=0E0907&border=4A2614&stroke=4A2614&ring=E2782C&fire=F0B04A&currStreakNum=F0E6D2&sideNums=F0E6D2&currStreakLabel=E2782C&sideLabels=E2782C&dates=B89F8C&border_radius=10" width="66%" alt="My contribution streak">
+  <img align="right" src="https://streak-stats.demolab.com?user=m3lhsnge&background=0E0907&border=4A2614&stroke=4A2614&ring=E2782C&fire=F0B04A&currStreakNum=F0E6D2&sideNums=F0E6D2&currStreakLabel=E2782C&sideLabels=E2782C&dates=B89F8C&border_radius=10&card_width=600&card_height=170" width="66%" alt="My contribution streak">
+  <img align="right" src="https://raw.githubusercontent.com/m3lhsnge/m3lhsnge/output/languages.svg" width="31.8%" alt="My most used languages">
+  <img align="right" src="https://raw.githubusercontent.com/m3lhsnge/m3lhsnge/output/stats.svg" width="31.8%" alt="My total and recent commits, repositories and languages">
   <sub><b>Techs I like to use</b></sub><br>
   <picture><source media="(prefers-color-scheme: light)" srcset="assets/tech-light.svg"><img src="assets/tech.svg" width="234" alt="Techs I like to use: React, Astro, HTML, CSS, TypeScript, JavaScript, Python, Git, Java, Spring Boot, FastAPI, Node.js, PostgreSQL, Supabase, MSSQL, SQLAlchemy, Flutter, C++, Arduino, ESP8266"></picture><br clear="both">
 </p>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/m3lhsnge/m3lhsnge/output/stats.svg" width="49.5%" alt="My total and recent commits, repositories and languages">
-  <img src="https://raw.githubusercontent.com/m3lhsnge/m3lhsnge/output/languages.svg" width="49.5%" alt="My most used languages">
-</p>
-
 ## Projects
+
+<sub>Six projects I hand-picked from my repositories.</sub>
 
 <p align="center">
   <a href="https://github.com/m3lhsnge/furniture-store-demo"><img src="assets/projects/furniture-store-demo.svg" width="32%" alt="Nordic Living: Furniture store demo"></a>
@@ -29,11 +28,8 @@
   <a href="https://github.com/m3lhsnge/Exam-Platform-"><img src="assets/projects/Exam-Platform-.svg" width="32%" alt="AkaDeneme: AI-powered exam platform"></a>
   <a href="https://github.com/m3lhsnge/SmartLibrarySystem"><img src="assets/projects/SmartLibrarySystem.svg" width="32%" alt="Smart Library: Library management system"></a>
   <a href="https://github.com/m3lhsnge/CoffeeOrderingWebSite"><img src="assets/projects/CoffeeOrderingWebSite.svg" width="32%" alt="Coffee Ordering: Online coffee ordering"></a>
-  <a href="https://github.com/m3lhsnge/Statictic-Calculator"><img src="assets/projects/Statictic-Calculator.svg" width="32%" alt="Statistics Calculator: Sampling and series analysis"></a>
-  <a href="https://github.com/m3lhsnge/Asansor"><img src="assets/projects/Asansor.svg" width="32%" alt="Elevator Simulation: 4-floor elevator controller"></a>
-  <a href="https://github.com/m3lhsnge/Turning_Cube"><img src="assets/projects/Turning_Cube.svg" width="32%" alt="Spinning Cube: Draggable 3D cube"></a>
 </p>
 
 <p align="center">
-  <img src="assets/smaug.svg" width="620" alt="Smaug chasing his own tail in a figure eight">
+  <img src="assets/smaug.svg" width="100%" alt="Smaug flying long figure eights over dark mountains">
 </p>

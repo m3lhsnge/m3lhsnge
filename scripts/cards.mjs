@@ -21,9 +21,6 @@ const projects = [
   ["Exam-Platform-", "AkaDeneme", "AI-powered exam platform", "React, Supabase"],
   ["SmartLibrarySystem", "Smart Library", "Library management system", "Java, Spring Boot"],
   ["CoffeeOrderingWebSite", "Coffee Ordering", "Online coffee ordering", "Spring Boot, Thymeleaf"],
-  ["Statictic-Calculator", "Statistics Calculator", "Sampling and series analysis", "Spring Boot, JavaScript"],
-  ["Asansor", "Elevator Simulation", "4-floor elevator controller", "Arduino, C++"],
-  ["Turning_Cube", "Spinning Cube", "Draggable 3D cube", "Java"],
 ];
 const links = [["portfolio", "Portfolio", "html5"], ["linkedin", "LinkedIn", "linkedin"], ["instagram", "Instagram", "instagram"], ["email", "Email", "gmail"]];
 
