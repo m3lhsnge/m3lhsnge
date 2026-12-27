@@ -1,4 +1,4 @@
-// Builds stats.svg and languages.svg from public GitHub data.
+// Builds summary.svg from public GitHub data.
 // Usage: node scripts/stats.mjs <user> <output folder>
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -47,9 +47,9 @@ const stats = [
 
 const statSvg = stats
   .map(([label, value], i) => {
-    const x = 18 + (i % 2) * 142;
-    const y = i < 2 ? 34 : 80;
-    return `<text x="${x}" y="${y}"><tspan font-size="21" font-weight="700" fill="#f0e6d2">${value}</tspan><tspan dx="7" font-size="12" fill="#e2782c">${label}</tspan></text>`;
+    const x = i % 2 ? 217 : 83;
+    const y = i < 2 ? 39 : 101;
+    return `<text x="${x}" y="${y}" font-size="27" font-weight="700" fill="#f0e6d2">${value}</text><text x="${x}" y="${y + 18}" font-size="13.5" fill="#e2782c">${label}</text>`;
   })
   .join("");
 
@@ -59,7 +59,7 @@ let offset = 18;
 const barSvg = parts
   .map(([, n], i) => {
     const w = (n / total) * 264;
-    const rect = `<rect x="${offset.toFixed(1)}" y="16" width="${w.toFixed(1)}" height="9" fill="${colors[i]}"/>`;
+    const rect = `<rect x="${offset.toFixed(1)}" y="20" width="${w.toFixed(1)}" height="12" fill="${colors[i]}"/>`;
     offset += w;
     return rect;
   })
@@ -67,20 +67,21 @@ const barSvg = parts
 const legendSvg = parts
   .map(([name, n], i) => {
     const x = 18 + (i % 2) * 142;
-    const y = 47 + Math.floor(i / 2) * 20;
-    return `<circle cx="${x + 4}" cy="${y - 4}" r="4" fill="${colors[i]}"/><text x="${x + 14}" y="${y}" font-size="12" fill="#f0e6d2">${esc(name)}</text><text x="${x + 122}" y="${y}" font-size="12" text-anchor="end" fill="#b89f8c">${pct(n)}%</text>`;
+    const y = 63 + Math.floor(i / 2) * 27;
+    return `<circle cx="${x + 5}" cy="${y - 5}" r="5" fill="${colors[i]}"/><text x="${x + 15}" y="${y}" font-size="13.5" fill="#f0e6d2">${esc(name)}</text><text x="${x + 123}" y="${y}" font-size="13" text-anchor="end" fill="#b89f8c">${pct(n)}%</text>`;
   })
   .join("");
 
-// the empty strip on top is the gap to the streak card above
-const card = (label, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -10 300 110" width="300" height="110" font-family="'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-label="${esc(user)} ${label}">
-<rect x=".75" y=".75" width="298.5" height="98.5" rx="8" fill="#0e0907" stroke="#4a2614" stroke-width="1.5"/>
-${body}
-</svg>
-`;
+const card = (x, body) => `<g transform="translate(${x})"><rect x=".75" y=".75" width="298.5" height="134.5" rx="8" fill="#0e0907" stroke="#4a2614" stroke-width="1.5"/>${body}</g>`;
+const statsCard = card(0, `<path d="M150 18v100M18 68h264" stroke="#4a2614"/><g text-anchor="middle">${statSvg}</g>`);
+const langCard = card(308, `<defs><clipPath id="bar"><rect x="18" y="20" width="264" height="12" rx="6"/></clipPath></defs><g clip-path="url(#bar)">${barSvg}</g>${legendSvg}`);
 
 await mkdir(out, { recursive: true });
-await writeFile(join(out, "stats.svg"), card("GitHub stats", `<path d="M150 16v68M18 50h264" stroke="#4a2614"/>${statSvg}`));
-await writeFile(join(out, "languages.svg"), card("most used languages", `<defs><clipPath id="bar"><rect x="18" y="16" width="264" height="9" rx="4.5"/></clipPath></defs><g clip-path="url(#bar)">${barSvg}</g>${legendSvg}`));
+// one image, so GitHub cannot add its own gap between the cards; the empty strip on top is the gap to the streak card
+await writeFile(join(out, "summary.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -8 608 144" width="608" height="144" font-family="'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-label="${esc(user)} GitHub stats and most used languages">
+${statsCard}
+${langCard}
+</svg>
+`);
 console.log(stats, langs.map(([l, n]) => `${l} %${pct(n)}`));
 console.log(repos.map((r) => `${r.name} | ${r.language} | ${r.pushed_at.slice(0, 10)} | ${r.homepage ?? ""} | ${r.description ?? ""}`).join("\n"));
